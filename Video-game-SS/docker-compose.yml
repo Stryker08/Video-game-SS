@@ -1,0 +1,45 @@
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: video_game_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: BeATiger
+      MYSQL_DATABASE: minecraft_db
+      MYSQL_USER: tiger
+      MYSQL_PASSWORD: AGoodPassword
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: video_game_php
+    restart: unless-stopped
+    depends_on:
+      - mysql
+  nest:
+    build: ./backend
+    container_name: backend
+    restart: always
+    ports:
+      - "6000:3000"
+    depends_on:
+      - mysql
+    environment:
+      - DB_HOST=mysql
+  api:
+    build: .
+    container_name: video-game-api
+    restart: always
+    ports:
+      - "3100:3000"
+    depends_on:
+      - mysql
+    
+    
+
+volumes:
+  mysql_data:
