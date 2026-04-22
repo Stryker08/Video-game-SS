@@ -1,54 +1,82 @@
-# Video Game REST API (Minecraft Players)
+# Minecraft Players API
 
 ## Description
-This project is a REST API built with Express and MySQL using Docker.  
-It manages players in a video game database.
+
+This project is a REST API built with Express and MySQL using Docker.
+It manages player data for a Minecraft-style video game.
+
+The API allows you to:
+
+* Create players
+* View players
+* Update players
+* Delete players
 
 ---
 
-## How to Run
+## How to Run the Project
 
-1. Install Docker
-2. Run:
-   docker-compose up --build
+1. Make sure Docker Desktop is installed.
+2. Open the project folder in your terminal.
+3. Run:
 
-3. Open API:
-   http://localhost:3000/players
+```
+docker-compose up --build
+```
 
-4. Open phpMyAdmin:
-   http://localhost:8080
+4. Open your browser:
+
+API:
+
+```
+http://localhost:3000/players
+```
+
+phpMyAdmin:
+
+```
+http://localhost:8080
+```
 
 ---
 
-## Database Setup
+## Database Info
 
-- Database: minecraft_db
-- Table: players
+Database name:
 
-Fields:
-- id (INT, Primary Key)
-- username (VARCHAR)
-- level (INT)
-- health (INT)
-- created_at (TIMESTAMP)
+```
+minecraft_db
+```
+
+Table name:
+
+```
+players
+```
+
+Table fields:
+
+* id (Primary Key)
+* username
+* level
+* health
+* created_at
 
 ---
 
 ## API Routes
 
-GET /players → Get all players  
-GET /players/:id → Get single player  
-POST /players → Create player  
-PUT /players/:id → Update player  
-DELETE /players/:id → Delete player  
+GET /players
+→ Returns all players
 
----
+GET /players/:id
+→ Returns one player by ID
 
-## Database Connection
+POST /players
+→ Creates a new player
 
-MySQL runs in Docker and is connected using:
+PUT /players/:id
+→ Updates a player
 
-host: mysql  
-user: root  
-password: BeATiger  
-database: minecraft_db
+DELETE /players/:id
+→ Deletes a player
